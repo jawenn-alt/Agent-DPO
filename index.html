@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPO Scout | Veille Stratégique Data & Social</title>
+
+    <!-- Fonts: Outfit (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons (Lucide via unpkg or FontAwesome, here we use Phosphor Icons which are clean and modern) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar contextuelle -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="ph-fill ph-shield-check brand-icon"></i>
+                <h1>DPO Scout</h1>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=AS&background=e0e7ff&color=4338ca" alt="User Avatar">
+                </div>
+                <div class="user-info">
+                    <h2>Profil Actif</h2>
+                    <p>Cible: Bâtisseur (Sanitaire/Social)</p>
+                    <span class="badge">Secteurs 94 & 45</span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <a href="#dashboard" class="nav-item active">
+                    <i class="ph ph-squares-four"></i> Vue d'ensemble
+                </a>
+                <a href="#search-tools" class="nav-item">
+                    <i class="ph ph-magnifying-glass"></i> Outils de recherche
+                </a>
+                <a href="#saved" class="nav-item">
+                    <i class="ph ph-bookmark-simple"></i> Annonces vues
+                </a>
+            </nav>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="ph-fill ph-info"></i></div>
+                <div class="info-content">
+                    <h3>Critères actuels</h3>
+                    <p>DPO, Référent RGPD, Conformité.</p>
+                    <p>Exclus: Informatique pure.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="greeting">
+                    <h2>Bonjour 👋</h2>
+                    <p>Voici les dernières opportunités en protection des données.</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-icon"><i class="ph ph-bell"></i></button>
+                    <button class="btn btn-primary" id="refresh-btn">
+                        <i class="ph ph-arrows-clockwise"></i> Rafraîchir
+                    </button>
+                </div>
+            </header>
+
+            <section id="search-tools" class="section">
+                <div class="section-header">
+                    <h3><i class="ph-fill ph-rocket-launch"></i> Recherches Rapides</h3>
+                    <p>Liens générés automatiquement avec vos critères (Mots-clés + Filtres + Localisation).</p>
+                </div>
+                <div class="search-grid">
+                    <!-- PEP -->
+                    <a href="https://choisirleservicepublic.gouv.fr/nos-offres/filtres/mot-cle/referent%20rgpd%20ou%20delegue%20protection%20donnees%20ou%20dpo%20ou%20conformite/departement/45-94/"
+                        target="_blank" class="search-card">
+                        <div class="card-icon pep-color"><i class="ph ph-bank"></i></div>
+                        <div class="card-content">
+                            <h4>Emploi Public (PEP)</h4>
+                            <p>Mairies, départements, hôpitaux - 94 & 45</p>
+                        </div>
+                        <i class="ph ph-arrow-up-right external-icon"></i>
+                    </a>
+
+                    <!-- Hospimedia -->
+                    <a href="https://www.staffsante.fr/offres-emploi/?q=dpo+OU+rgpd+OU+conformite+OU+donnees&loc=94,+45"
+                        target="_blank" class="search-card">
+                        <div class="card-icon hospi-color"><i class="ph ph-first-aid"></i></div>
+                        <div class="card-content">
+                            <h4>Hospimedia / StaffSanté</h4>
+                            <p>Secteur médico-social et santé</p>
+                        </div>
+                        <i class="ph ph-arrow-up-right external-icon"></i>
+                    </a>
+
+                    <!-- APEC -->
+                    <a href="https://www.apec.fr/candidat/recherche-emploi.html/emploi?motsCles=DPO%20OR%20RGPD%20OR%20Conformit%C3%A9&lieux=71194,71045&typesConvention=143684&secteursActivite=71861,71862"
+                        target="_blank" class="search-card">
+                        <div class="card-icon apec-color"><i class="ph ph-briefcase"></i></div>
+                        <div class="card-content">
+                            <h4>APEC</h4>
+                            <p>Postes cadres - Exclut l'IT pure</p>
+                        </div>
+                        <i class="ph ph-arrow-up-right external-icon"></i>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=(DPO%20OR%20RGPD%20OR%20Conformit%C3%A9)%20NOT%20(D%C3%A9veloppeur%20OR%20Ing%C3%A9nieur)&location=Val-de-Marne&distance=15"
+                        target="_blank" class="search-card">
+                        <div class="card-icon in-color"><i class="ph-logo ph-linkedin-logo"></i></div>
+                        <div class="card-content">
+                            <h4>LinkedIn (Val-de-Marne)</h4>
+                            <p>Rayon 15km autour de Fresnes</p>
+                        </div>
+                        <i class="ph ph-arrow-up-right external-icon"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section id="dashboard" class="section">
+                <div class="section-header flex-between">
+                    <div>
+                        <h3><i class="ph-fill ph-list-dashes"></i> Dernières Annonces Détectées</h3>
+                        <p>Les annonces marquants une expertise "Social" reçoivent une <i
+                                class="ph-fill ph-star star-hybrid"></i> (Profil Hybride).</p>
+                    </div>
+                </div>
+
+                <div class="jobs-list" id="jobs-container">
+                    <!-- Les annonces seront injectées ici par JavaScript -->
+                    <div class="loading-state">
+                        <i class="ph ph-spinner-gap spin"></i>
+                        <p>Recherche des opportunités...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase SDK / Script principal -->
+    <script src="app.js"></script>
+</body>
+
+</html>
